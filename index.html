@@ -1662,6 +1662,8 @@
 
     window.addEventListener("DOMContentLoaded", () => {
       loadSavedData();
+      const savedScreen = sessionStorage.getItem("ROG_active_screen");
+      if (savedScreen && document.getElementById(savedScreen)?.classList.contains("screen")) openScreen(savedScreen);
       
       const savedRange = localStorage.getItem("ROG_range");
       if (savedRange) document.getElementById("rangeInput").value = savedRange;
@@ -1695,6 +1697,7 @@
       });
       const target = document.getElementById(id);
       if (target) {
+        sessionStorage.setItem("ROG_active_screen", id);
         target.classList.add("active");
         target.style.display = "block";
       }
@@ -1742,35 +1745,46 @@
 
     function copyText(text, label = "COPIED") {
       if (!text) return;
+      text = String(text);
       playSound('copy');
-
+      // Attempt the legacy method synchronously while the tap still has activation.
+      if (fallbackCopy(text)) { toast(label); return; }
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => {
-          toast(label);
-        }).catch(() => {
-          fallbackCopy(text, label);
-        });
-      } else {
-        fallbackCopy(text, label);
-      }
+        navigator.clipboard.writeText(text).then(() => toast(label))
+          .catch(() => showManualCopy(text));
+      } else showManualCopy(text);
     }
 
-    function fallbackCopy(text, label) {
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      const focused = document.activeElement;
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.cssText = "position:fixed;left:-9999px;top:0;opacity:0";
+      document.body.appendChild(ta);
+      let copied = false;
       try {
-        const ta = document.createElement("textarea");
-        ta.value = text;
-        ta.style.position = "fixed";
-        ta.style.top = "0";
-        ta.style.left = "0";
-        ta.style.opacity = "0";
-        ta.style.pointerEvents = "none";
-        document.body.appendChild(ta);
         ta.focus();
         ta.select();
-        document.execCommand('copy');
-        document.body.removeChild(ta);
-        toast(label);
-      } catch (e) {}
+        ta.setSelectionRange(0, text.length);
+        copied = document.execCommand("copy") === true;
+      } catch (e) {} finally {
+        ta.remove();
+        if (focused && focused !== document.body) focused.focus({preventScroll:true});
+      }
+      return copied;
+    }
+
+    function showManualCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.cssText = "position:fixed;left:10%;top:40%;width:80%;z-index:99999";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      toast("Press and hold to copy");
+      ta.addEventListener("blur", () => setTimeout(() => ta.remove(), 1000), {once:true});
     }
 
     function saveData() {
