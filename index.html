@@ -1,0 +1,2251 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#000000">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>ROGxPanel - Ultimate Edition</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&family=Rajdhani:wght@700;800;900&display=swap" rel="stylesheet">
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    html, body {
+      background: #000000;
+      color: #ffffff;
+      min-height: 100vh;
+      width: 100%;
+      overflow-x: hidden;
+      overflow-y: auto;
+      position: relative;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    body {
+      padding: 6px 8px 16px 8px;
+      max-width: 500px;
+      margin: auto;
+      background-color: #000000;
+    }
+
+    input, textarea, select {
+      font-size: 16px !important;
+    }
+
+    .screen {
+      display: none;
+      width: 100%;
+    }
+
+    .screen.active {
+      display: block !important;
+    }
+
+    /* HOME CONTAINER */
+    .home-container {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding-top: 4px;
+      padding-bottom: 10px;
+    }
+
+    /* MAIN LIVE TRAFFIC CONTAINER */
+    .traffic-dashboard {
+      background: #000000;
+      border-radius: 16px;
+      padding: 12px;
+      position: relative;
+      border: 2.5px solid transparent;
+      background:
+        linear-gradient(#000000, #000000) padding-box,
+        linear-gradient(90deg, #ff0000, #ff8800, #ffff00, #00ff00, #00ffff, #0066ff, #ff00ff, #ff0000) border-box;
+      background-size: 100% 100%, 400% 100%;
+      animation: rgbBorder 20s linear infinite;
+    }
+
+    .traffic-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .traffic-title {
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: 1.2px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, #ff0055, #ffcc00, #00ff66, #00ffff, #ff00ff, #ff0055);
+      background-size: 300% 100%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: rgbText 12s linear infinite;
+    }
+
+    .live-indicator {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 9px;
+      font-weight: 900;
+      color: #00ff66;
+      background: #000000;
+      padding: 2px 6px;
+      border-radius: 20px;
+      border: 1.5px solid #00ff66;
+    }
+
+    .live-dot {
+      width: 6px;
+      height: 6px;
+      background: #00ff66;
+      border-radius: 50%;
+    }
+
+    .traffic-sections {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .traffic-sub-box {
+      background: #050508;
+      border-radius: 10px;
+      padding: 10px;
+      border: 1.5px solid transparent;
+      background:
+        linear-gradient(#050508, #050508) padding-box,
+        linear-gradient(90deg, #00ffff, #ff007f, #00ff66, #ffcc00, #00ffff) border-box;
+      background-size: 100% 100%, 300% 100%;
+      animation: rgbBorder 22s linear infinite;
+    }
+
+    .traffic-sub-title {
+      font-size: 11px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(90deg, #ff0055, #ffcc00, #00ff66, #00ffff, #ff00ff, #ff0055);
+      background-size: 300% 100%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: rgbText 12s linear infinite;
+    }
+
+    .dashboard-service-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    .dashboard-service-icon svg, .dashboard-service-icon i {
+      width: 18px !important;
+      height: 18px !important;
+      font-size: 18px !important;
+    }
+
+    .traffic-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 125px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .traffic-list::-webkit-scrollbar {
+      width: 3px;
+    }
+    .traffic-list::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #00ffff, #00ff66);
+      border-radius: 3px;
+    }
+
+    .traffic-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      background: #08080c;
+      padding: 6px 8px;
+      border-radius: 7px;
+      border: 1.5px solid transparent;
+      background:
+        linear-gradient(#08080c, #08080c) padding-box,
+        linear-gradient(90deg, #00ffcc, #ff00aa, #00ff66, #ffcc00, #00ffcc) border-box;
+      background-size: 100% 100%, 300% 100%;
+      animation: rgbBorder 18s linear infinite;
+    }
+
+    .traffic-label {
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      width: 130px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .traffic-bar-bg {
+      flex: 1;
+      height: 6px;
+      background: #111118;
+      border-radius: 3px;
+      overflow: hidden;
+      margin-left: 6px;
+    }
+
+    .traffic-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #00ffff, #00ff66);
+      border-radius: 3px;
+      transition: width 0.4s ease;
+    }
+
+    /* HOME BOX */
+    .home-box {
+      width: 100%;
+      padding: 24px 16px;
+      background: #000;
+      border-radius: 20px;
+      border: 3.5px solid transparent;
+      background:
+        linear-gradient(#000, #000) padding-box,
+        linear-gradient(90deg, red, orange, yellow, lime, cyan, blue, violet, red) border-box;
+      background-size: 100% 100%, 400% 100%;
+      animation: rgbBorder 25s linear infinite;
+      text-align: center;
+    }
+
+    .home-logo {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(32px, 8.5vw, 42px);
+      font-weight: 900;
+      margin-bottom: 18px;
+      letter-spacing: 3px;
+      background: linear-gradient(90deg, #ff0000, #ff8800, #ffff00, #00ff00, #00ffff, #0066ff, #ff00ff, #ff0000);
+      background-size: 500% 100%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: rgbText 14s linear infinite;
+      line-height: 1;
+    }
+
+    .home-btn {
+      width: 100%;
+      height: 60px;
+      margin: 12px 0;
+      display: block;
+      position: relative;
+      overflow: hidden;
+      background: #000;
+      border-radius: 16px;
+      border: 3.5px solid transparent;
+      background:
+        linear-gradient(#000, #000) padding-box,
+        linear-gradient(90deg, red, orange, yellow, lime, cyan, blue, violet, red) border-box;
+      background-size: 100% 100%, 400% 100%;
+      animation: rgbBorder 20s linear infinite;
+      color: transparent;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .home-btn::after {
+      content: attr(data-text);
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(19px, 5vw, 22px);
+      font-weight: 900;
+      white-space: nowrap;
+      letter-spacing: 2px;
+      line-height: 1;
+      z-index: 2;
+      background: linear-gradient(90deg, #ff0000, #ff8800, #ffff00, #00ff00, #00ffff, #0066ff, #ff00ff, #ff0000);
+      background-size: 500% 100%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: rgbText 14s linear infinite;
+    }
+
+    /* TOP BAR */
+    .top-bar {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      background: #000;
+      z-index: 100;
+    }
+
+    .back-btn {
+      width: 85px;
+      height: 44px;
+      flex-shrink: 0;
+      border: 2.5px solid transparent;
+      border-radius: 12px;
+      background:
+        linear-gradient(#000, #000) padding-box,
+        linear-gradient(90deg, #ff0055, #ffcc00, #00ff66, #00ffff, #ff0055) border-box;
+      background-size: 100% 100%, 300% 100%;
+      animation: rgbBorder 16s linear infinite;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: 1px;
+      font-family: 'Orbitron', sans-serif;
+      touch-action: manipulation;
+    }
+
+    .range-input {
+      flex: 1;
+      min-width: 0;
+      height: 44px;
+      border: 2.5px solid transparent;
+      border-radius: 12px;
+      background:
+        linear-gradient(#000, #000) padding-box,
+        linear-gradient(90deg, #00ffff, #0066ff, #ff00ff, #00ffff) border-box;
+      background-size: 100% 100%, 300% 100%;
+      animation: rgbBorder 16s linear infinite;
+      color: #fff;
+      font-size: 16px !important;
+      font-weight: 900;
+      padding: 0 14px;
+      outline: none;
+      letter-spacing: 1px;
+    }
+
+    /* GENERATE BUTTON */
+    .generate-btn {
+      width: 100%;
+      height: 48px;
+      border: 3px solid transparent;
+      border-radius: 14px;
+      background:
+        linear-gradient(#000, #000) padding-box,
+        linear-gradient(90deg, #ff0000, #ff8800, #ffff00, #00ff00, #00ffff, #0066ff, #ff00ff, #ff0000) border-box;
+      background-size: 100% 100%, 400% 100%;
+      animation: rgbBorder 18s linear infinite;
+      color: transparent;
+      cursor: pointer;
+      margin-top: 2px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      touch-action: manipulation;
+    }
+
+    .generate-btn::after {
+      content: "💎 GENERATE 💎";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(16px, 4.5vw, 19px);
+      font-weight: 900;
+      white-space: nowrap;
+      letter-spacing: 2px;
+      z-index: 2;
+      background: linear-gradient(90deg, #ff0000, #ff8800, #ffff00, #00ff00, #00ffff, #0066ff, #ff00ff, #ff0000);
+      background-size: 500% 100%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: rgbText 14s linear infinite;
+    }
+
+    #history, #consoleList {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-bottom: 25px;
+    }
+
+    /* GET NUMBER CARD ITEM */
+    .card-item {
+      background: #000000;
+      border: 2.8px solid #00c8ff;
+      border-radius: 16px;
+      padding: 10px 12px;
+      width: 100%;
+      height: 156px;
+      box-sizing: border-box;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    /* CONSOLE CARD */
+    .console-card {
+      background: #000000;
+      border: 2.8px solid #00c8ff;
+      border-radius: 16px;
+      padding: 14px 14px 12px 14px;
+      width: 100%;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 32px;
+    }
+
+    /* BOX 1: COUNTRY NAME, FLAG & SHORT CODE */
+    .country-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      max-width: 68%;
+      border: 2px solid #0088ff;
+      background: #000000;
+      padding: 4px 12px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0, 136, 255, 0.4);
+    }
+
+    .flag-icon {
+      font-size: 18px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .country-name {
+      font-size: 14px;
+      font-weight: 900;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      letter-spacing: 0.5px;
+    }
+
+    .country-short-code {
+      font-size: 13px;
+      font-weight: 900;
+      color: #0AFFB9;
+      font-family: monospace;
+      flex-shrink: 0;
+      letter-spacing: 0.5px;
+    }
+
+    /* BOX 2: TIME BADGE BOX */
+    .time-status-box {
+      position: absolute;
+      top: 8px;
+      right: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 12px;
+      border-radius: 8px;
+      background: #000000;
+      z-index: 5;
+    }
+
+    .time-status-box.just-now-box {
+      border: 2px solid #00ff66;
+      box-shadow: 0 0 10px rgba(0, 255, 102, 0.5);
+    }
+
+    .time-status-box.ago-box {
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.4);
+    }
+
+    .status-tag {
+      font-size: 13px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-family: 'Orbitron', monospace;
+      line-height: 1;
+    }
+
+    .status-tag.just-now { color: #00ff66; }
+    .status-tag.time-count { color: #ffffff; }
+
+    /* BOX 3: PHONE NUMBER */
+    .number-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 38px;
+      position: relative;
+    }
+
+    .number-val {
+      flex: 1;
+      height: 38px;
+      font-size: 18px;
+      font-weight: 900;
+      color: #00ffff;
+      letter-spacing: 1px;
+      font-family: monospace;
+      border: 2px solid #00ffff;
+      background: #000000;
+      padding: 0 8px 0 12px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0, 255, 255, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.3s ease;
+      margin-right: 52px;
+    }
+
+    .number-text-part {
+      cursor: pointer;
+      flex: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .delete-inside-box {
+      color: #ff0055;
+      font-size: 15px;
+      cursor: pointer;
+      padding: 4px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+    .delete-inside-box:active {
+      transform: scale(0.9);
+    }
+
+    .number-counter-box {
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      background: #000000;
+      border: 2px solid #00ffff;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0, 255, 255, 0.4);
+      overflow-y: auto;
+      scroll-behavior: smooth;
+    }
+    .number-counter-box::-webkit-scrollbar {
+      display: none;
+    }
+    .counter-item {
+      font-family: monospace;
+      font-size: 17px;
+      font-weight: 900;
+      color: #00ffff;
+      line-height: 40px;
+      height: 40px;
+      flex-shrink: 0;
+      text-align: center;
+    }
+
+    .center-service-logo {
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+    }
+
+    .center-service-logo svg, .center-service-logo i {
+      width: 42px !important;
+      height: 42px !important;
+      font-size: 42px !important;
+    }
+
+    .card-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 44px;
+    }
+
+    .pill-box {
+      width: 155px;
+      height: 42px;
+      border-radius: 12px;
+      font-weight: 900;
+      font-family: 'Rajdhani', -apple-system, sans-serif;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      white-space: nowrap;
+      box-sizing: border-box;
+    }
+
+    .pill-box.wait-pill {
+      border: 2.5px solid #ffcc00;
+      color: #ffcc00;
+      background: #000000;
+      font-size: 17px;
+      font-family: 'Orbitron', monospace;
+      letter-spacing: 2px;
+    }
+
+    .pill-box.success-pill {
+      border: 3px solid #00ff66;
+      color: #00ff66;
+      background: #000000;
+      font-size: 22px;
+      letter-spacing: 3px;
+      box-shadow: 0 0 12px rgba(0, 255, 102, 0.45);
+    }
+
+    .status-pill-box {
+      height: 42px;
+      width: 135px;
+      border-radius: 12px;
+      font-size: 19px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      font-family: 'Rajdhani', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-sizing: border-box;
+    }
+
+    .status-pill-box.pending-box {
+      border: 2.5px solid #ffcc00;
+      color: #ffcc00;
+      background: #000000;
+    }
+
+    .status-pill-box.success-box {
+      border: 2.5px solid #00ff66;
+      color: #00ff66;
+      background: #000000;
+      box-shadow: 0 0 10px rgba(0, 255, 102, 0.3);
+    }
+
+    .console-header-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-right: 90px;
+    }
+
+    .console-service-icon {
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .console-service-icon svg, .console-service-icon i {
+      width: 38px !important;
+      height: 38px !important;
+      font-size: 38px !important;
+    }
+
+    .console-service-title {
+      font-size: 18px;
+      font-weight: 900;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Rajdhani', sans-serif;
+    }
+
+    .badge-new-id { 
+      font-size: 12px !important; 
+      font-weight: 900 !important; 
+      color: #00ffff !important; 
+      letter-spacing: 1px;
+      border: 1.5px solid #00ffff;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: #000000;
+      text-transform: uppercase;
+    }
+
+    .badge-pc-clone { 
+      font-size: 12px !important; 
+      font-weight: 900 !important; 
+      color: #ff00c8 !important; 
+      letter-spacing: 1px;
+      border: 1.5px solid #ff00c8;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: #000000;
+      text-transform: uppercase;
+    }
+
+    .console-country-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 800;
+      color: #ffffff !important;
+      font-family: 'Rajdhani', sans-serif;
+      letter-spacing: 0.5px;
+      margin-top: 3px;
+      cursor: pointer;
+    }
+
+    .console-range-lang-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .console-range-btn {
+      flex: 1;
+      height: 46px;
+      border-radius: 10px;
+      border: 2px solid transparent;
+      background:
+        linear-gradient(#000, #000) padding-box,
+        linear-gradient(90deg, red, orange, yellow, lime, cyan, blue, violet) border-box;
+      background-size: 100% 100%, 300% 100%;
+      animation: rgbBorder 16s linear infinite;
+      display: flex;
+      align-items: center;
+      padding: 0 16px;
+      font-size: 19px;
+      font-weight: 900;
+      color: #00ffff;
+      font-family: monospace;
+      cursor: pointer;
+      letter-spacing: 1.5px;
+    }
+
+    .console-lang-badge {
+      width: 105px;
+      height: 46px;
+      border-radius: 10px;
+      border: 2px solid transparent;
+      background:
+        linear-gradient(#000, #000) padding-box,
+        linear-gradient(90deg, red, orange, yellow, lime, cyan, blue, violet) border-box;
+      background-size: 100% 100%, 300% 100%;
+      animation: rgbBorder 16s linear infinite;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-transform: capitalize;
+    }
+
+    .console-sms-text {
+      font-size: 14px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.4;
+      word-break: break-words;
+      cursor: default;
+      user-select: text;
+      padding-top: 2px;
+    }
+
+    .otp-highlight {
+      color: #00ff66 !important;
+      font-weight: 900 !important;
+    }
+
+    .toast {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      background: #00ff99;
+      color: #000;
+      padding: 10px 24px;
+      border-radius: 40px;
+      font-size: 14px;
+      font-weight: 900;
+      display: none;
+      z-index: 999999;
+      box-shadow: 0 0 16px #00ff99;
+      opacity: 0;
+      transition: all 0.25s ease;
+      letter-spacing: 1px;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @keyframes rgbBorder {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 400% 50%; }
+    }
+
+    @keyframes rgbText {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 300% 50%; }
+    }
+
+    .generate-btn {
+      position: relative;
+      isolation: isolate;
+      transition: box-shadow 0.2s ease, transform 0.2s ease;
+    }
+
+    .generate-btn.is-generating {
+      animation: generatePulse 0.65s linear infinite !important;
+      box-shadow:
+        0 0 10px #00ffff,
+        0 0 22px #ff00ff,
+        0 0 35px #00ff66;
+      transform: scale(0.985);
+    }
+
+    .generate-btn.is-generating::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: linear-gradient(
+        110deg,
+        transparent 10%,
+        rgba(0, 255, 255, 0.25) 35%,
+        rgba(255, 0, 255, 0.45) 50%,
+        rgba(0, 255, 102, 0.25) 65%,
+        transparent 90%
+      );
+      background-size: 200% 100%;
+      animation: generateShine 0.8s linear infinite;
+    }
+
+    @keyframes generatePulse {
+      0% {
+        filter: brightness(1);
+        box-shadow: 0 0 8px #00ffff;
+      }
+      50% {
+        filter: brightness(1.8);
+        box-shadow:
+          0 0 15px #ff00ff,
+          0 0 30px #00ffff,
+          0 0 40px #00ff66;
+      }
+      100% {
+        filter: brightness(1);
+        box-shadow: 0 0 8px #ff0055;
+      }
+    }
+
+    @keyframes generateShine {
+      from { background-position: 100% 0; }
+      to   { background-position: -100% 0; }
+    }
+
+    .number-val.rgb-lighting {
+      animation: numberRgbGlow 0.12s linear infinite !important;
+      will-change: box-shadow, filter;
+    }
+
+    @keyframes numberRgbGlow {
+      0% {
+        box-shadow: 0 0 8px #ff0000, 0 0 18px #ff0000;
+        filter: brightness(1.5);
+      }
+      20% {
+        box-shadow: 0 0 10px #ffff00, 0 0 24px #ffff00;
+        filter: brightness(2);
+      }
+      40% {
+        box-shadow: 0 0 10px #00ff00, 0 0 24px #00ff00;
+        filter: brightness(1.6);
+      }
+      60% {
+        box-shadow: 0 0 12px #00ffff, 0 0 28px #00ffff;
+        filter: brightness(2);
+      }
+      80% {
+        box-shadow: 0 0 10px #ff00ff, 0 0 24px #ff00ff;
+        filter: brightness(1.7);
+      }
+      100% {
+        box-shadow: 0 0 8px #ff0000, 0 0 18px #ff0000;
+        filter: brightness(1.5);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HOME SCREEN WITH LIVE TRAFFIC 🚦 -->
+  <div id="home" class="screen active">
+    <div class="home-container">
+
+      <!-- TOP LIVE TRAFFIC WIDGET -->
+      <div class="traffic-dashboard">
+        <div class="traffic-header">
+          <div class="traffic-title">
+            Live Traffic 🚦
+          </div>
+          <div class="live-indicator">
+            <div class="live-dot"></div> LIVE
+          </div>
+        </div>
+
+        <div class="traffic-sections">
+          <!-- SERVICE TRAFFIC BOX -->
+          <div class="traffic-sub-box">
+            <div class="traffic-sub-title"><i class="fa-solid fa-layer-group"></i> TOP ACTIVE SERVICES</div>
+            <div class="traffic-list" id="serviceAnalytics"></div>
+          </div>
+
+          <!-- COUNTRY TRAFFIC BOX -->
+          <div class="traffic-sub-box">
+            <div class="traffic-sub-title"><i class="fa-solid fa-globe"></i> TOP ACTIVE COUNTRIES</div>
+            <div class="traffic-list" id="countryAnalytics"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MAIN HOME BOX -->
+      <div class="home-box">
+        <div class="home-logo">
+          ROGxPanel
+        </div>
+        <button class="home-btn" data-text="GET NUMBER" onclick="openScreen('get')"></button>
+        <button class="home-btn" data-text="CONSOLE" onclick="openScreen('console')"></button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- GET NUMBER SCREEN -->
+  <div id="get" class="screen">
+    <div class="top-bar">
+      <button class="back-btn" onclick="openScreen('home')">BACK</button>
+      <input id="rangeInput" class="range-input" placeholder="Range" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+    </div>
+
+    <button class="generate-btn" onclick="generateNumber(event)">
+      GENERATE
+    </button>
+
+    <div id="history"></div>
+  </div>
+
+  <!-- CONSOLE SCREEN -->
+  <div id="console" class="screen">
+    <div class="top-bar">
+      <button class="back-btn" onclick="openScreen('home')">BACK</button>
+      <input
+        type="text"
+        id="consoleSearch"
+        class="range-input"
+        placeholder="Search Service"
+        oninput="renderConsole()"
+        autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+      >
+    </div>
+
+    <div id="consoleList"></div>
+  </div>
+
+  <div class="toast" id="toast">COPIED</div>
+
+  <script>
+    const API_KEY = "57ca9d7fc62da391bfabf0235d425437daff287a994c024422249084d164141a";
+    const BASE_URL = "https://v1mknetwork.com/api/v3/public";
+    
+    const PENDING_NUM_EXPIRATION_MS = 20 * 60 * 1000;
+    const SUCCESS_NUM_EXPIRATION_MS = 24 * 60 * 60 * 1000; // Get Number Success History: 24 Hours
+    const CONSOLE_EXPIRATION_MS = 50 * 60 * 1000;          // Console History: 50 Minutes
+
+    let activeRequests = [];
+    let globalConsoleHistory = [];
+
+    function requestNotificationPermission() {
+      if ("Notification" in window && Notification.permission !== "granted" && Notification.permission !== "denied") {
+        Notification.requestPermission();
+      }
+    }
+
+    function showSystemNotification(title, bodyText) {
+      if ("Notification" in window && Notification.permission === "granted") {
+        try {
+          new Notification(title, {
+            body: bodyText,
+            icon: "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/svgs/solid/shield-halved.svg",
+            vibrate: [200, 100, 200]
+          });
+        } catch(e) {}
+      }
+    }
+
+    let audioCtx = null;
+    let lastSoundTime = 0;
+
+    function initAudioEngine() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    window.addEventListener('click', () => { initAudioEngine(); requestNotificationPermission(); }, { once: false });
+    window.addEventListener('touchstart', () => { initAudioEngine(); requestNotificationPermission(); }, { once: false });
+
+    function playSound(type) {
+      try {
+        const nowMs = Date.now();
+        if (nowMs - lastSoundTime < 180) return;
+        lastSoundTime = nowMs;
+
+        initAudioEngine();
+        if (!audioCtx) return;
+
+        const now = audioCtx.currentTime;
+
+        if (type === 'generate') {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(440, now);
+          osc.frequency.exponentialRampToValueAtTime(880, now + 0.08);
+          osc.frequency.exponentialRampToValueAtTime(1760, now + 0.16);
+
+          gain.gain.setValueAtTime(0.3, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+
+          osc.start(now);
+          osc.stop(now + 0.2);
+
+        } else if (type === 'copy') {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(1300, now);
+          osc.frequency.exponentialRampToValueAtTime(1800, now + 0.08);
+          gain.gain.setValueAtTime(0.25, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.08);
+
+        } else if (type === 'otp') {
+          const osc1 = audioCtx.createOscillator();
+          const osc2 = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+
+          osc1.type = 'sine';
+          osc2.type = 'sine';
+
+          osc1.frequency.setValueAtTime(1046.50, now);
+          osc1.frequency.setValueAtTime(1318.51, now + 0.1);
+
+          osc2.frequency.setValueAtTime(1567.98, now);
+          osc2.frequency.setValueAtTime(2093.00, now + 0.1);
+
+          gain.gain.setValueAtTime(0.4, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+
+          osc1.connect(gain);
+          osc2.connect(gain);
+          gain.connect(audioCtx.destination);
+
+          osc1.start(now);
+          osc2.start(now);
+          osc1.stop(now + 0.35);
+          osc2.stop(now + 0.35);
+        }
+      } catch (e) {}
+    }
+
+    /* 🌍 ULTRA-PRECISE GLOBAL WORLD LANGUAGE DETECTOR ENGINE (ALL LANGUAGES SUPPORTED) */
+    function detectOtpLanguage(message) {
+      if (!message || typeof message !== "string") return "English";
+
+      const raw = message;
+      const text = message.toLowerCase();
+
+      // 1. Script/Unicode Based Detection
+      if (/[\u0980-\u09FF]/.test(raw)) return "Bangla";
+      if (/[\u0E00-\u0E7F]/.test(raw)) return "Thai";
+      if (/[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]/.test(raw)) return "Arabic";
+      if (/[\u0400-\u04FF]/.test(raw)) return "Russian";
+      if (/[\u0900-\u097F]/.test(raw)) return "Hindi";
+      if (/[\u0A80-\u0AFF]/.test(raw)) return "Gujarati";
+      if (/[\u0A00-\u0A7F]/.test(raw)) return "Punjabi";
+      if (/[\u0B00-\u0B7F]/.test(raw)) return "Odia";
+      if (/[\u0B80-\u0BFF]/.test(raw)) return "Tamil";
+      if (/[\u0C00-\u0C7F]/.test(raw)) return "Telugu";
+      if (/[\u0C80-\u0CFF]/.test(raw)) return "Kannada";
+      if (/[\u0D00-\u0D7F]/.test(raw)) return "Malayalam";
+      if (/[\u0D80-\u0DFF]/.test(raw)) return "Sinhala";
+      if (/[\u1000-\u109F]/.test(raw)) return "Burmese";
+      if (/[\u1780-\u17FF]/.test(raw)) return "Khmer";
+      if (/[\u0E80-\u0EFF]/.test(raw)) return "Lao";
+      if (/[\u10A0-\u10FF]/.test(raw)) return "Georgian";
+      if (/[\u0530-\u058F]/.test(raw)) return "Armenian";
+      if (/[\u0590-\u05FF]/.test(raw)) return "Hebrew";
+      if (/[\u4E00-\u9FFF\u3400-\u4DBF]/.test(raw)) return "Chinese";
+      if (/[\u3040-\u309F\u30A0-\u30FF]/.test(raw)) return "Japanese";
+      if (/[\uAC00-\uD7AF\u1100-\u11FF]/.test(raw)) return "Korean";
+      if (/[\u1200-\u137F]/.test(raw)) return "Amharic";
+
+      // 2. Comprehensive Keyword & Phrase Detection for European & Global Languages
+      if (text.includes("il tuo codice") || text.includes("codice di") || text.includes("conferma") || text.includes("accedi") || text.includes("è il tuo")) return "Italian";
+      if (text.includes("es tu código") || text.includes("codigo") || text.includes("cuenta") || text.includes("iniciar sesión") || text.includes("contraseña")) return "Spanish";
+      if (text.includes("est votre code") || text.includes("code de") || text.includes("partagez") || text.includes("se connecter") || text.includes("compte")) return "French";
+      if (text.includes("adalah kode") || text.includes("kode verifikasi") || text.includes("jangan berikan") || text.includes("kata sandi") || text.includes("masuk")) return "Indonesian";
+      if (text.includes("kodunuz") || text.includes("onay kodu") || text.includes("giriş kodunuz") || text.includes("şifreniz") || text.includes("hesap")) return "Turkish";
+      if (text.includes("seu código") || text.includes("código de confirmação") || text.includes("seu pin") || text.includes("conta")) return "Portuguese";
+      if (text.includes("ihr code") || text.includes("bestätigungscode") || text.includes("sicherheitscode") || text.includes("anmelden") || text.includes("konto")) return "German";
+      if (text.includes("mã xác nhận") || text.includes("là mã") || text.includes("mã otp") || text.includes("tài khoản")) return "Vietnamese";
+      if (text.includes("kod weryfikacyjny") || text.includes("twój kod") || text.includes("konto") || text.includes("zaloguj")) return "Polish";
+      if (text.includes("codul de securitate") || text.includes("codul tau") || text.includes("contul")) return "Romanian";
+      if (text.includes("verificatiecode") || text.includes("jouw code") || text.includes("inloggen")) return "Dutch";
+      if (text.includes("bekräftelsekod") || text.includes("din kod") || text.includes("konto")) return "Swedish";
+      if (text.includes("vahvistuskoodi") || text.includes("koodi") || text.includes("kirjaudu")) return "Finnish";
+      if (text.includes("ověřovací kód") || text.includes("kód") || text.includes("účet")) return "Czech";
+      if (text.includes("təsdiq") || text.includes("şifrəniz") || text.includes("hesab")) return "Azerbaijani";
+      if (text.includes("parolingiz") || text.includes("tasdiqlash") || text.includes("hisob")) return "Uzbek";
+      if (text.includes("biztonsági") || text.includes("kódja") || text.includes("fiók")) return "Hungarian";
+      if (text.includes("epalithefsi") || text.includes("kodikos") || text.includes("logariasmos")) return "Greek";
+      if (text.includes("patvirtinimo") || text.includes("kodas")) return "Lithuanian";
+      if (text.includes("apstiprinājuma") || text.includes("kods")) return "Latvian";
+      if (text.includes("kinnituskood")) return "Estonian";
+      if (text.includes("bezbednost") || text.includes("verifikacioni")) return "Serbian";
+      if (text.includes("konfirmimit") || text.includes("kodi")) return "Albanian";
+      if (text.includes("preverjanje") || text.includes("koda")) return "Slovenian";
+      if (text.includes("overenie") || text.includes("overovací")) return "Slovak";
+      if (text.includes("kodove") || text.includes("potvrdenie")) return "Bulgarian";
+      if (text.includes("sikkerhedskode") || text.includes("kode")) return "Danish";
+      if (text.includes("jumla") || text.includes("msimbo")) return "Swahili";
+
+      if (text.includes("is your") || text.includes("code") || text.includes("verification") || text.includes("confirm") || text.includes("meta") || text.includes("password")) return "English";
+
+      return "English";
+    }
+
+    const SERVICE_RULES = [
+      { name: "Facebook", isMatch: (t) => t.includes("facebook") || t.includes("fb") || t.includes("meta") || t.includes("فيسبوك") },
+      { name: "Instagram", isMatch: (t) => t.includes("instagram") || t.includes("ig") },
+      { name: "WhatsApp", isMatch: (t) => t.includes("whatsapp") || t.includes("wa") || t.includes("واتساب") },
+      { name: "Telegram", isMatch: (t) => t.includes("telegram") || t.includes("tg") || t.includes("تیلیگرام") },
+      { name: "IMO", isMatch: (t) => t.includes("imo") || t.includes("إيمو") },
+      { name: "Google", isMatch: (t) => t.includes("google") || t.includes("gmail") },
+      { name: "Discord", isMatch: (t) => t.includes("discord") },
+      { name: "Bolt", isMatch: (t) => t.includes("bolt") },
+      { name: "TikTok", isMatch: (t) => t.includes("tiktok") },
+      { name: "X / Twitter", isMatch: (t) => t.includes("twitter") || t.includes("x.com") || t.includes("tweet") },
+      { name: "Snapchat", isMatch: (t) => t.includes("snapchat") },
+      { name: "Netflix", isMatch: (t) => t.includes("netflix") },
+      { name: "Amazon", isMatch: (t) => t.includes("amazon") },
+      { name: "PayPal", isMatch: (t) => t.includes("paypal") },
+      { name: "Binance", isMatch: (t) => t.includes("binance") },
+      { name: "Line", isMatch: (t) => t.includes("line") },
+      { name: "Viber", isMatch: (t) => t.includes("viber") },
+      { name: "Microsoft", isMatch: (t) => t.includes("microsoft") || t.includes("outlook") },
+      { name: "Apple", isMatch: (t) => t.includes("apple") || t.includes("icloud") },
+      { name: "Steam", isMatch: (t) => t.includes("steam") },
+      { name: "Tinder", isMatch: (t) => t.includes("tinder") },
+      { name: "Uber", isMatch: (t) => t.includes("uber") },
+      { name: "LinkedIn", isMatch: (t) => t.includes("linkedin") },
+      { name: "Yahoo", isMatch: (t) => t.includes("yahoo") },
+      { name: "Skype", isMatch: (t) => t.includes("skype") },
+      { name: "Zoom", isMatch: (t) => t.includes("zoom") },
+      { name: "OpenAI", isMatch: (t) => t.includes("openai") || t.includes("chatgpt") },
+      { name: "VK", isMatch: (t) => t.includes("vkontakte") || t.includes("vk.com") },
+      { name: "Spotify", isMatch: (t) => t.includes("spotify") },
+      { name: "Roblox", isMatch: (t) => t.includes("roblox") },
+      { name: "Reddit", isMatch: (t) => t.includes("reddit") },
+      { name: "Pinterest", isMatch: (t) => t.includes("pinterest") },
+      { name: "Twitch", isMatch: (t) => t.includes("twitch") },
+      { name: "Quora", isMatch: (t) => t.includes("quora") },
+      { name: "Shopee", isMatch: (t) => t.includes("shopee") },
+      { name: "Lazada", isMatch: (t) => t.includes("lazada") },
+      { name: "Daraz", isMatch: (t) => t.includes("daraz") },
+      { name: "Grab", isMatch: (t) => t.includes("grab") },
+      { name: "Gojek", isMatch: (t) => t.includes("gojek") },
+      { name: "PayTM", isMatch: (t) => t.includes("paytm") },
+      { name: "PhonePe", isMatch: (t) => t.includes("phonepe") },
+      { name: "AliPay", isMatch: (t) => t.includes("alipay") },
+      { name: "WeChat", isMatch: (t) => t.includes("weixin") },
+      { name: "Bigo", isMatch: (t) => t.includes("bigo") },
+      { name: "Kwai", isMatch: (t) => t.includes("kwai") }
+    ];
+
+    const countryMap = [
+      ["1242", "🇧🇸", "BS", "Bahamas"],
+      ["1246", "🇧🇧", "BB", "Barbados"],
+      ["1264", "🇦🇮", "AI", "Anguilla"],
+      ["1268", "🇦🇬", "AG", "Antigua and Barbuda"],
+      ["1284", "🇻🇬", "VG", "British Virgin Islands"],
+      ["1340", "🇻🇮", "VI", "US Virgin Islands"],
+      ["1345", "🇰🇾", "KY", "Cayman Islands"],
+      ["1441", "🇧🇲", "BM", "Bermuda"],
+      ["1473", "🇬🇩", "GD", "Grenada"],
+      ["1649", "🇹🇨", "TC", "Turks and Caicos Islands"],
+      ["1664", "🇲🇸", "MS", "Montserrat"],
+      ["1670", "🇲🇵", "MP", "Northern Mariana Islands"],
+      ["1671", "🇬🇺", "GU", "Guam"],
+      ["1684", "🇦🇸", "AS", "American Samoa"],
+      ["1721", "🇸🇽", "SX", "Sint Maarten"],
+      ["1758", "🇱🇨", "LC", "Saint Lucia"],
+      ["1767", "🇩🇲", "DM", "Dominica"],
+      ["1784", "🇻🇨", "VC", "Saint Vincent and the Grenadines"],
+      ["1787", "🇵🇷", "PR", "Puerto Rico"],
+      ["1809", "🇩🇴", "DO", "Dominican Republic"],
+      ["1829", "🇩🇴", "DO", "Dominican Republic"],
+      ["1849", "🇩🇴", "DO", "Dominican Republic"],
+      ["1868", "🇹🇹", "TT", "Trinidad and Tobago"],
+      ["1869", "🇰🇳", "KN", "Saint Kitts and Nevis"],
+      ["1876", "🇯🇲", "JM", "Jamaica"],
+      ["1939", "🇵🇷", "PR", "Puerto Rico"],
+      ["211", "🇸🇸", "SS", "South Sudan"],
+      ["212", "🇲🇦", "MA", "Morocco"],
+      ["213", "🇩🇿", "DZ", "Algeria"],
+      ["216", "🇹🇳", "TN", "Tunisia"],
+      ["218", "🇱🇾", "LY", "Libya"],
+      ["220", "🇬🇲", "GM", "Gambia"],
+      ["221", "🇸🇳", "SN", "Senegal"],
+      ["222", "🇲🇷", "MR", "Mauritania"],
+      ["223", "🇲🇱", "ML", "Mali"],
+      ["224", "🇬🇳", "GN", "Guinea"],
+      ["225", "🇨🇮", "CI", "Ivory Coast"],
+      ["226", "🇧🇫", "BF", "Burkina Faso"],
+      ["227", "🇳🇪", "NE", "Niger"],
+      ["228", "🇹🇬", "TG", "Togo"],
+      ["229", "🇧🇯", "BJ", "Benin"],
+      ["230", "🇲🇺", "MU", "Mauritius"],
+      ["231", "🇱🇷", "LR", "Liberia"],
+      ["232", "🇸🇱", "SL", "Sierra Leone"],
+      ["233", "🇬🇭", "GH", "Ghana"],
+      ["234", "🇳🇬", "NG", "Nigeria"],
+      ["235", "🇹🇩", "TD", "Chad"],
+      ["236", "🇨🇫", "CF", "Central African Republic"],
+      ["237", "🇨🇲", "CM", "Cameroon"],
+      ["238", "🇨🇻", "CV", "Cape Verde"],
+      ["239", "🇸🇹", "ST", "Sao Tome & Principe"],
+      ["240", "🇬🇶", "GQ", "Equatorial Guinea"],
+      ["241", "🇬🇦", "GA", "Gabon"],
+      ["242", "🇨🇬", "CG", "Congo"],
+      ["243", "🇨🇩", "CD", "DR Congo"],
+      ["244", "🇦🇴", "AO", "Angola"],
+      ["245", "🇬🇼", "GW", "Guinea-Bissau"],
+      ["246", "🇮🇴", "IO", "British Indian Ocean Territory"],
+      ["248", "🇸🇨", "SC", "Seychelles"],
+      ["249", "🇸🇩", "SD", "Sudan"],
+      ["250", "🇷🇼", "RW", "Rwanda"],
+      ["251", "🇪🇹", "ET", "Ethiopia"],
+      ["252", "🇸🇴", "SO", "Somalia"],
+      ["253", "🇩🇯", "DJ", "Djibouti"],
+      ["254", "🇰🇪", "KE", "Kenya"],
+      ["255", "🇹🇿", "TZ", "Tanzania"],
+      ["256", "🇺🇬", "UG", "Uganda"],
+      ["257", "🇧🇮", "BI", "Burundi"],
+      ["258", "🇲🇿", "MZ", "Mozambique"],
+      ["260", "🇿🇲", "ZM", "Zambia"],
+      ["261", "🇲🇬", "MG", "Madagascar"],
+      ["262", "🇷🇪", "RE", "Reunion"],
+      ["263", "🇿🇼", "ZW", "Zimbabwe"],
+      ["264", "🇳🇦", "NA", "Namibia"],
+      ["265", "🇲🇼", "MW", "Malawi"],
+      ["266", "🇱🇸", "LS", "Lesotho"],
+      ["267", "🇧🇼", "BW", "Botswana"],
+      ["268", "🇸🇿", "SZ", "Eswatini"],
+      ["269", "🇰🇲", "KM", "Comoros"],
+      ["290", "🇸🇭", "SH", "Saint Helena"],
+      ["291", "🇪🇷", "ER", "Eritrea"],
+      ["297", "🇦🇼", "AW", "Aruba"],
+      ["298", "🇫🇴", "FO", "Faroe Islands"],
+      ["299", "🇬🇱", "GL", "Greenland"],
+      ["30", "🇬🇷", "GR", "Greece"],
+      ["31", "🇳🇱", "NL", "Netherlands"],
+      ["32", "🇧🇪", "BE", "Belgium"],
+      ["33", "🇫🇷", "FR", "France"],
+      ["34", "🇪🇸", "ES", "Spain"],
+      ["350", "🇬🇮", "GI", "Gibraltar"],
+      ["351", "🇵🇹", "PT", "Portugal"],
+      ["352", "🇱🇺", "LU", "Luxembourg"],
+      ["353", "🇮🇪", "IE", "Ireland"],
+      ["354", "🇮🇸", "IS", "Iceland"],
+      ["355", "🇦🇱", "AL", "Albania"],
+      ["356", "🇲🇹", "MT", "Malta"],
+      ["357", "🇨🇾", "CY", "Cyprus"],
+      ["358", "🇫🇮", "FI", "Finland"],
+      ["359", "🇧🇬", "BG", "Bulgaria"],
+      ["36", "🇭🇺", "HU", "Hungary"],
+      ["370", "🇱🇹", "LT", "Lithuania"],
+      ["371", "🇱🇻", "LV", "Latvia"],
+      ["372", "🇪🇪", "EE", "Estonia"],
+      ["373", "🇲🇩", "MD", "Moldova"],
+      ["374", "🇦🇲", "AM", "Armenia"],
+      ["375", "🇧🇾", "BY", "Belarus"],
+      ["376", "🇦🇩", "AD", "Andorra"],
+      ["377", "🇲🇨", "MC", "Monaco"],
+      ["378", "🇸🇲", "SM", "San Marino"],
+      ["379", "🇻🇦", "VA", "Vatican City"],
+      ["380", "🇺🇦", "UA", "Ukraine"],
+      ["381", "🇷🇸", "RS", "Serbia"],
+      ["382", "🇲🇪", "ME", "Montenegro"],
+      ["383", "🇽🇰", "XK", "Kosovo"],
+      ["385", "🇭🇷", "HR", "Croatia"],
+      ["386", "🇸🇮", "SI", "Slovenia"],
+      ["387", "🇧🇦", "BA", "Bosnia"],
+      ["389", "🇲🇰", "MK", "North Macedonia"],
+      ["39", "🇮🇹", "IT", "Italy"],
+      ["40", "🇷🇴", "RO", "Romania"],
+      ["41", "🇨🇭", "CH", "Switzerland"],
+      ["43", "🇦🇹", "AT", "Austria"],
+      ["44", "🇬🇧", "GB", "United Kingdom"],
+      ["45", "🇩🇰", "DK", "Denmark"],
+      ["46", "🇸🇪", "SE", "Sweden"],
+      ["47", "🇳🇴", "NO", "Norway"],
+      ["48", "🇵🇱", "PL", "Poland"],
+      ["49", "🇩🇪", "DE", "Germany"],
+      ["500", "🇫🇰", "FK", "Falkland Islands"],
+      ["501", "🇧🇿", "BZ", "Belize"],
+      ["502", "🇬🇹", "GT", "Guatemala"],
+      ["503", "🇸🇻", "SV", "El Salvador"],
+      ["504", "🇭🇳", "HN", "Honduras"],
+      ["505", "🇳🇮", "NI", "Nicaragua"],
+      ["506", "🇨🇷", "CR", "Costa Rica"],
+      ["507", "🇵🇦", "PA", "Panama"],
+      ["508", "🇵🇲", "PM", "Saint Pierre and Miquelon"],
+      ["509", "🇭🇹", "HT", "Haiti"],
+      ["51", "🇵🇪", "PE", "Peru"],
+      ["52", "🇲🇽", "MX", "Mexico"],
+      ["53", "🇨🇺", "CU", "Cuba"],
+      ["54", "🇦🇷", "AR", "Argentina"],
+      ["55", "🇧🇷", "BR", "Brazil"],
+      ["56", "🇨🇱", "CL", "Chile"],
+      ["57", "🇨🇴", "CO", "Colombia"],
+      ["58", "🇻🇪", "VE", "Venezuela"],
+      ["590", "🇬🇵", "GP", "Guadeloupe"],
+      ["591", "🇧🇴", "BO", "Bolivia"],
+      ["592", "🇬🇾", "GY", "Guyana"],
+      ["593", "🇪🇨", "EC", "Ecuador"],
+      ["594", "🇬🇫", "GF", "French Guiana"],
+      ["595", "🇵🇾", "PY", "Paraguay"],
+      ["596", "🇲🇶", "MQ", "Martinique"],
+      ["597", "🇸🇷", "SR", "Suriname"],
+      ["598", "🇺🇾", "UY", "Uruguay"],
+      ["599", "🇧🇶", "BQ", "Bonaire, Sint Eustatius and Saba"],
+      ["60", "🇲🇾", "MY", "Malaysia"],
+      ["61", "🇦🇺", "AU", "Australia"],
+      ["62", "🇮🇩", "ID", "Indonesia"],
+      ["63", "🇵🇭", "PH", "Philippines"],
+      ["64", "🇳🇿", "NZ", "New Zealand"],
+      ["65", "🇸🇬", "SG", "Singapore"],
+      ["66", "🇹🇭", "TH", "Thailand"],
+      ["670", "🇹🇱", "TL", "Timor-Leste"],
+      ["672", "🇳🇫", "NF", "Norfolk Island"],
+      ["673", "🇧🇳", "BN", "Brunei"],
+      ["674", "🇳🇷", "NR", "Nauru"],
+      ["675", "🇵🇬", "PG", "Papua New Guinea"],
+      ["676", "🇹🇴", "TO", "Tonga"],
+      ["677", "🇸🇧", "SB", "Solomon Islands"],
+      ["678", "🇻🇺", "VU", "Vanuatu"],
+      ["679", "🇫🇯", "FJ", "Fiji"],
+      ["680", "🇵🇼", "PW", "Palau"],
+      ["682", "🇨🇰", "CK", "Cook Islands"],
+      ["683", "🇳🇺", "NU", "Niue"],
+      ["685", "🇼🇸", "WS", "Samoa"],
+      ["686", "🇰🇮", "KI", "Kiribati"],
+      ["687", "🇳🇨", "NC", "New Caledonia"],
+      ["688", "🇹🇻", "TV", "Tuvalu"],
+      ["689", "🇵🇫", "PF", "French Polynesia"],
+      ["690", "🇹🇰", "TK", "Tokelau"],
+      ["691", "🇫🇲", "FM", "Micronesia"],
+      ["692", "🇲🇭", "MH", "Marshall Islands"],
+      ["1", "🇺🇸", "US", "United States"],
+      ["1", "🇨🇦", "CA", "Canada"],
+      ["7", "🇷🇺", "RU", "Russia"],
+      ["81", "🇯🇵", "JP", "Japan"],
+      ["82", "🇰🇷", "KR", "South Korea"],
+      ["84", "🇻🇳", "VN", "Vietnam"],
+      ["850", "🇰🇵", "KP", "North Korea"],
+      ["852", "🇭🇰", "HK", "Hong Kong"],
+      ["853", "🇲🇴", "MO", "Macau"],
+      ["855", "🇰🇭", "KH", "Cambodia"],
+      ["856", "🇱🇦", "LA", "Laos"],
+      ["86", "🇨🇳", "CN", "China"],
+      ["880", "🇧🇩", "BD", "Bangladesh"],
+      ["886", "🇹🇼", "TW", "Taiwan"],
+      ["90", "🇹🇷", "TR", "Turkey"],
+      ["91", "🇮🇳", "IN", "India"],
+      ["92", "🇵🇰", "PK", "Pakistan"],
+      ["93", "🇦🇫", "AF", "Afghanistan"],
+      ["94", "🇱🇰", "LK", "Sri Lanka"],
+      ["95", "🇲🇲", "MM", "Myanmar"],
+      ["960", "🇲🇻", "MV", "Maldives"],
+      ["961", "🇱🇧", "LB", "Lebanon"],
+      ["962", "🇯🇴", "JO", "Jordan"],
+      ["963", "🇸🇾", "SY", "Syria"],
+      ["964", "🇮🇶", "IQ", "Iraq"],
+      ["965", "🇰🇼", "KW", "Kuwait"],
+      ["966", "🇸🇦", "SA", "Saudi Arabia"],
+      ["967", "🇾🇪", "YE", "Yemen"],
+      ["968", "🇴🇲", "OM", "Oman"],
+      ["970", "🇵🇸", "PS", "Palestine"],
+      ["971", "🇦🇪", "AE", "United Arab Emirates"],
+      ["972", "🇮🇱", "IL", "Israel"],
+      ["973", "🇧🇭", "BH", "Bahrain"],
+      ["974", "🇶🇦", "QA", "Qatar"],
+      ["975", "🇧🇹", "BT", "Bhutan"],
+      ["976", "🇲🇳", "MN", "Mongolia"],
+      ["977", "🇳🇵", "NP", "Nepal"],
+      ["98", "🇮🇷", "IR", "Iran"],
+      ["992", "🇹🇯", "TJ", "Tajikistan"],
+      ["993", "🇹🇲", "TM", "Turkmenistan"],
+      ["994", "🇦🇿", "AZ", "Azerbaijan"],
+      ["995", "🇬🇪", "GE", "Georgia"],
+      ["996", "🇰🇬", "KG", "Kyrgyzstan"],
+      ["998", "🇺🇿", "UZ", "Uzbekistan"]
+    ];
+
+    countryMap.sort((a, b) => b[0].length - a[0].length);
+
+    function getCountryAndFlag(number, countryName = "", rangeStr = "") {
+      const cleanNum = (number || rangeStr || "").replace(/^\+/, '');
+      for (const [prefix, flag, shortCode, name] of countryMap) {
+        if (cleanNum && cleanNum.startsWith(prefix)) {
+          return { flag, shortCode, name: countryName || name };
+        }
+      }
+      
+      if (countryName) {
+        const lowerC = countryName.toLowerCase();
+        for (const [prefix, flag, shortCode, name] of countryMap) {
+          if (name.toLowerCase().includes(lowerC) || lowerC.includes(name.toLowerCase())) {
+            return { flag, shortCode, name: countryName };
+          }
+        }
+      }
+
+      return { flag: "🌐", shortCode: "XX", name: countryName || "Unknown" };
+    }
+
+    function getOtpLength(sms, code) {
+      if (code) return String(code).trim().length;
+      if (!sms) return 0;
+      const starMatch = sms.match(/\*+/);
+      if (starMatch) return starMatch[0].length;
+      const match = sms.match(/\b\d{4,8}\b/);
+      return match ? match[0].length : 0;
+    }
+
+    function extractOtp(sms, code) {
+      if (code) return String(code);
+      if (!sms) return "";
+      const match = sms.match(/\b\d{4,8}\b/);
+      return match ? match[0] : "";
+    }
+
+    function maskOtpInSms(fullSms, otpCode) {
+      let sms = fullSms || (otpCode ? `Your code is ${otpCode}` : "");
+      if (!sms) return "";
+      sms = sms.replace(/(\*+)/g, '<span class="otp-highlight">$1</span>');
+      if (otpCode) {
+        const cleanOtp = String(otpCode).trim();
+        const regex = new RegExp(cleanOtp.split('').join('\\s*'), 'g');
+        sms = sms.replace(regex, `<span class="otp-highlight">${cleanOtp}</span>`);
+      }
+      sms = sms.replace(/\b\d{4,8}\b/g, (m) => `<span class="otp-highlight">${m}</span>`);
+      return sms;
+    }
+
+    function getServiceDetails(serviceName, fullSms, otpCode) {
+      const text = ((serviceName || "") + " " + (fullSms || "")).toLowerCase();
+      const len = getOtpLength(fullSms, otpCode);
+
+      const fbSvg = `<svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M36 18C36 8.05888 27.9411 0 18 0C8.05888 0 0 8.05888 0 18C0 27.0012 6.59828 34.4608 15.1875 35.8078V23.2148H10.6055V18H15.1875V13.9875C15.1875 9.46087 17.8837 6.95306 22.0123 6.95306 C23.9886 6.95306 26.0566 7.30547 26.0566 7.30547V11.7516H23.7788C21.5352 11.7516 20.8359 13.1438 20.8359 14.5719V18H25.8422L25.0418 23.2148H20.8359V35.8078C29.4017 34.4608 36 27.0012 36 18Z" fill="#1877F2"/></svg>`;
+      const imoSvg = `<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" rx="22" fill="#00A3E0"/><path d="M22 36C22 28.268 28.268 22 36 22H64C71.732 22 78 28.268 78 36V64C78 71.732 71.732 78 64 78H36C28.268 78 22 71.732 22 64V36Z" fill="#00A3E0" stroke="white" stroke-width="6"/><text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="32" fill="white" letter-spacing="-1">imo</text></svg>`;
+      const xSvg = `<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" fill="#ffffff"/></svg>`;
+
+      let rawName = (serviceName || "").trim();
+      let name = (rawName && rawName.toLowerCase() !== "other" && rawName.toLowerCase() !== "otp service") ? rawName : "OTP Services";
+      let icon = `<i class="fa-solid fa-shield-halved" style="color:#00c8ff;"></i>`;
+      let badgeText = "";
+      let badgeClass = "";
+
+      for (const rule of SERVICE_RULES) {
+        if (rule.isMatch(text)) {
+          name = rule.name;
+          break;
+        }
+      }
+
+      if (name === "Facebook") {
+        icon = fbSvg;
+        if (len === 5) { badgeText = "NEW ID"; badgeClass = "badge-new-id"; }
+        else { badgeText = "PC CLONE"; badgeClass = "badge-pc-clone"; }
+      } else if (name === "IMO") {
+        icon = imoSvg;
+      } else if (name === "X / Twitter") {
+        icon = xSvg;
+      } else if (name === "Instagram") {
+        icon = `<i class="fa-brands fa-instagram" style="color:#e1306c;"></i>`;
+      } else if (name === "WhatsApp") {
+        icon = `<i class="fa-brands fa-whatsapp" style="color:#25d366;"></i>`;
+      } else if (name === "Telegram") {
+        icon = `<i class="fa-brands fa-telegram" style="color:#0088cc;"></i>`;
+      } else if (name === "Google") {
+        icon = `<i class="fa-brands fa-google" style="color:#ea4335;"></i>`;
+      } else if (name === "Discord") {
+        icon = `<i class="fa-brands fa-discord" style="color:#5865F2;"></i>`;
+      } else if (name === "Bolt") {
+        icon = `<i class="fa-solid fa-bolt" style="color:#34b233;"></i>`;
+      } else if (name === "TikTok") {
+        icon = `<i class="fa-brands fa-tiktok" style="color:#ff0050;"></i>`;
+      } else if (name === "Snapchat") {
+        icon = `<i class="fa-brands fa-snapchat" style="color:#fffc00;"></i>`;
+      } else if (name === "Netflix") {
+        icon = `<i class="fa-solid fa-film" style="color:#e50914;"></i>`;
+      } else if (name === "Amazon") {
+        icon = `<i class="fa-brands fa-amazon" style="color:#ff9900;"></i>`;
+      } else if (name === "PayPal") {
+        icon = `<i class="fa-brands fa-paypal" style="color:#00457c;"></i>`;
+      } else if (name === "Binance") {
+        icon = `<i class="fa-solid fa-coins" style="color:#f3ba2f;"></i>`;
+      } else if (name === "Line") {
+        icon = `<i class="fa-brands fa-line" style="color:#00c300;"></i>`;
+      } else if (name === "Viber") {
+        icon = `<i class="fa-brands fa-viber" style="color:#7360f2;"></i>`;
+      } else if (name === "Microsoft") {
+        icon = `<i class="fa-brands fa-microsoft" style="color:#00a4ef;"></i>`;
+      } else if (name === "Apple") {
+        icon = `<i class="fa-brands fa-apple" style="color:#ffffff;"></i>`;
+      } else if (name === "Steam") {
+        icon = `<i class="fa-brands fa-steam" style="color:#1b2838;"></i>`;
+      } else if (name === "Tinder") {
+        icon = `<i class="fa-brands fa-tinder" style="color:#fe3c72;"></i>`;
+      } else if (name === "Uber") {
+        icon = `<i class="fa-brands fa-uber" style="color:#ffffff;"></i>`;
+      } else if (name === "LinkedIn") {
+        icon = `<i class="fa-brands fa-linkedin" style="color:#0a66c2;"></i>`;
+      } else if (name === "Yahoo") {
+        icon = `<i class="fa-brands fa-yahoo" style="color:#6001d2;"></i>`;
+      } else if (name === "Skype") {
+        icon = `<i class="fa-brands fa-skype" style="color:#00aff0;"></i>`;
+      } else if (name === "Zoom") {
+        icon = `<i class="fa-solid fa-video" style="color:#2d8cff;"></i>`;
+      } else if (name === "OpenAI") {
+        icon = `<i class="fa-solid fa-brain" style="color:#10a37f;"></i>`;
+      } else if (name === "VK") {
+        icon = `<i class="fa-brands fa-vk" style="color:#0077ff;"></i>`;
+      } else if (name === "Spotify") {
+        icon = `<i class="fa-brands fa-spotify" style="color:#1ed760;"></i>`;
+      } else if (name === "Roblox") {
+        icon = `<i class="fa-solid fa-gamepad" style="color:#ff2a2a;"></i>`;
+      } else if (name === "Reddit") {
+        icon = `<i class="fa-brands fa-reddit" style="color:#ff4500;"></i>`;
+      } else if (name === "Pinterest") {
+        icon = `<i class="fa-brands fa-pinterest" style="color:#e60023;"></i>`;
+      } else if (name === "Twitch") {
+        icon = `<i class="fa-brands fa-twitch" style="color:#9146ff;"></i>`;
+      } else if (name === "Quora") {
+        icon = `<i class="fa-brands fa-quora" style="color:#b92b27;"></i>`;
+      } else if (name === "Shopee") {
+        icon = `<i class="fa-solid fa-bag-shopping" style="color:#ee4d2d;"></i>`;
+      } else if (name === "Lazada") {
+        icon = `<i class="fa-solid fa-store" style="color:#0f146d;"></i>`;
+      } else if (name === "Daraz") {
+        icon = `<i class="fa-solid fa-box" style="color:#f85606;"></i>`;
+      } else if (name === "Grab") {
+        icon = `<i class="fa-solid fa-car" style="color:#00b14f;"></i>`;
+      } else if (name === "Gojek") {
+        icon = `<i class="fa-solid fa-motorcycle" style="color:#00aa13;"></i>`;
+      } else if (name === "PayTM") {
+        icon = `<i class="fa-solid fa-wallet" style="color:#00b9f1;"></i>`;
+      } else if (name === "PhonePe") {
+        icon = `<i class="fa-solid fa-mobile-screen-button" style="color:#5f259f;"></i>`;
+      } else if (name === "AliPay") {
+        icon = `<i class="fa-solid fa-shield-halved" style="color:#1677ff;"></i>`;
+      } else if (name === "WeChat") {
+        icon = `<i class="fa-brands fa-weixin" style="color:#07c160;"></i>`;
+      } else if (name === "Bigo") {
+        icon = `<i class="fa-solid fa-video" style="color:#00d2ff;"></i>`;
+      } else if (name === "Kwai") {
+        icon = `<i class="fa-solid fa-bolt" style="color:#ff5722;"></i>`;
+      }
+
+      return { name, icon, badgeText, badgeClass };
+    }
+
+    function getTimeTag(timestamp) {
+      const elapsedSec = Math.floor((Date.now() - timestamp) / 1000);
+      if (elapsedSec < 60) {
+        return `<div class="time-status-box just-now-box"><span class="status-tag just-now">JUST NOW</span></div>`;
+      }
+      const mins = Math.floor(elapsedSec / 60);
+      if (mins < 60) {
+        return `<div class="time-status-box ago-box"><span class="status-tag time-count">${mins}M AGO</span></div>`;
+      }
+      const hrs = Math.floor(mins / 60);
+      return `<div class="time-status-box ago-box"><span class="status-tag time-count">${hrs}H AGO</span></div>`;
+    }
+
+    function getLocalTimeString(timestamp = Date.now()) {
+      return new Date(timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true });
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      loadSavedData();
+      
+      const savedRange = localStorage.getItem("ROG_range");
+      if (savedRange) document.getElementById("rangeInput").value = savedRange;
+
+      document.getElementById("rangeInput").addEventListener("input", (e) => {
+        localStorage.setItem("ROG_range", e.target.value.trim());
+      });
+
+      setInterval(checkOtpStatus, 1500);
+      setInterval(fetchLiveRadar, 2000);
+      
+      setInterval(() => {
+        if (document.getElementById("home").classList.contains("active")) {
+          renderAnalytics(globalConsoleHistory);
+        } else if (document.getElementById("console").classList.contains("active")) {
+          renderConsole();
+        } else if (document.getElementById("get").classList.contains("active")) {
+          renderHistory();
+        }
+      }, 1000);
+
+      fetchLiveRadar();
+    });
+
+    function openScreen(id) {
+      initAudioEngine();
+      playSound('copy');
+      document.querySelectorAll(".screen").forEach(x => {
+        x.classList.remove("active");
+        x.style.display = "none";
+      });
+      const target = document.getElementById(id);
+      if (target) {
+        target.classList.add("active");
+        target.style.display = "block";
+      }
+      window.scrollTo(0, 0);
+
+      setTimeout(() => {
+        if (id === 'home') renderAnalytics(globalConsoleHistory);
+        else if (id === 'console') { renderConsole(); fetchLiveRadar(); }
+        else if (id === 'get') renderHistory();
+      }, 10);
+    }
+
+    function showRgbMessage(msg) {
+      const container = document.getElementById("history");
+      if (!container) return;
+      const existing = document.getElementById("rgbNoNumMsg");
+      if (existing) existing.remove();
+
+      const div = document.createElement("div");
+      div.id = "rgbNoNumMsg";
+      div.style.cssText = `
+        text-align: center; padding: 15px 10px; font-size: clamp(16px, 4.5vw, 22px); font-weight: 900;
+        background: linear-gradient(90deg, #ff0000, #ff8800, #ffff00, #00ff00, #00ffff, #0066ff, #ff00ff, #ff0000);
+        background-size: 500% 100%; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        animation: rgbText 14s linear infinite; text-transform: uppercase; font-family: monospace;
+      `;
+      div.innerText = msg;
+      container.prepend(div);
+      setTimeout(() => { if (div) div.remove(); }, 4000);
+    }
+
+    function toast(msg) {
+      const x = document.getElementById("toast");
+      if (!x) return;
+      x.innerText = msg;
+      x.style.display = "block";
+      void x.offsetWidth;
+      x.classList.add("show");
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => {
+        x.classList.remove("show");
+        setTimeout(() => { x.style.display = "none"; }, 250);
+      }, 2000);
+    }
+
+    function copyText(text, label = "COPIED") {
+      if (!text) return;
+      playSound('copy');
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          toast(label);
+        }).catch(() => {
+          fallbackCopy(text, label);
+        });
+      } else {
+        fallbackCopy(text, label);
+      }
+    }
+
+    function fallbackCopy(text, label) {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.top = "0";
+        ta.style.left = "0";
+        ta.style.opacity = "0";
+        ta.style.pointerEvents = "none";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        toast(label);
+      } catch (e) {}
+    }
+
+    function saveData() {
+      const now = Date.now();
+      // Get Number History Expiration (Pending: 20m, Success: 24h)
+      activeRequests = activeRequests.filter(r => {
+        const itemTime = r.success_timestamp || r.timestamp;
+        if (r.status === "pending") {
+          return (now - r.timestamp) < PENDING_NUM_EXPIRATION_MS;
+        } else {
+          return (now - itemTime) < SUCCESS_NUM_EXPIRATION_MS;
+        }
+      });
+      localStorage.setItem("ROG_local_history_stable", JSON.stringify(activeRequests));
+      
+      // Console History Expiration (50 Minutes)
+      globalConsoleHistory = globalConsoleHistory.filter(r => {
+        const itemTime = r.success_timestamp || r.timestamp;
+        return (now - itemTime) < CONSOLE_EXPIRATION_MS;
+      });
+      localStorage.setItem("ROG_global_console_stable", JSON.stringify(globalConsoleHistory));
+    }
+
+    function loadSavedData() {
+      const now = Date.now();
+      try {
+        const rawReq = localStorage.getItem("ROG_local_history_stable");
+        if (rawReq) {
+          activeRequests = JSON.parse(rawReq).map(r => ({
+            ...r,
+            rgbUntil: r.rgbUntil || 0
+          })).filter(r => {
+            const itemTime = r.success_timestamp || r.timestamp;
+            if (r.status === "pending") {
+              return (now - r.timestamp) < PENDING_NUM_EXPIRATION_MS;
+            } else {
+              return (now - itemTime) < SUCCESS_NUM_EXPIRATION_MS;
+            }
+          });
+        }
+      } catch (e) { activeRequests = []; }
+
+      try {
+        const rawConsole = localStorage.getItem("ROG_global_console_stable");
+        if (rawConsole) {
+          globalConsoleHistory = JSON.parse(rawConsole).filter(r => {
+            const itemTime = r.success_timestamp || r.timestamp;
+            return (now - itemTime) < CONSOLE_EXPIRATION_MS;
+          });
+        }
+      } catch (e) { globalConsoleHistory = []; }
+      renderAnalytics(globalConsoleHistory);
+    }
+
+    async function callApi(endpoint, method = "GET", body = null) {
+      try {
+        const opts = {
+          method,
+          headers: { "mknetwork-key": API_KEY, "Accept": "application/json", "Content-Type": "application/json" },
+          cache: "no-store"
+        };
+        if (body) opts.body = JSON.stringify(body);
+        const res = await fetch(BASE_URL + endpoint, opts);
+        const raw = await res.text();
+        return JSON.parse(raw);
+      } catch (err) { return null; }
+    }
+
+    function getRadarItems(json) {
+      const d = json?.data;
+      if (Array.isArray(d?.items)) return d.items;
+      if (Array.isArray(d?.feed)) return d.feed;
+      if (Array.isArray(json?.items)) return json.items;
+      if (Array.isArray(json?.feed)) return json.feed;
+      return null;
+    }
+
+    async function fetchLiveRadar() {
+      const json = await callApi("/radar?limit=50", "GET");
+      if (!json) return;
+      const list = getRadarItems(json);
+      if (list && list.length > 0) {
+        let updated = false;
+        list.forEach(item => {
+          const cleanNum = (item.number || "").replace(/^\+/, '');
+          let derivedRange = item.range || (cleanNum.length >= 4 ? cleanNum.substring(0, 4) + "XXX" : "2246XXX");
+          const rawSms = item.full_sms || item.sms || item.message || `<#> ${item.otp || '*****'} is your verification code`;
+          const currentOtp = item.otp || extractOtp(rawSms, null);
+          const uniqueKey = `radar_${item.id || ''}_${item.time_bdt || item.received_at || item.time || ''}_${cleanNum}_${currentOtp}`;
+
+          if (!globalConsoleHistory.some(r => r.unique_key === uniqueKey)) {
+            globalConsoleHistory.unshift({
+              request_id: item.id || uniqueKey,
+              number: cleanNum,
+              country: item.country || "Guinea",
+              operator: item.operator || "Cellcom",
+              range: derivedRange,
+              status: "success",
+              otp_code: currentOtp,
+              full_sms: rawSms,
+              time: getLocalTimeString(),
+              timestamp: Date.now(),
+              success_timestamp: Date.now(),
+              service: item.service || "OTP Services",
+              unique_key: uniqueKey
+            });
+            updated = true;
+          }
+        });
+
+        if (updated) {
+          saveData();
+          renderAnalytics(globalConsoleHistory);
+          if (document.getElementById("console").classList.contains("active")) renderConsole();
+        }
+      }
+    }
+
+    async function generateNumber(e) {
+      if (e) e.preventDefault();
+
+      const rangeInput = document.getElementById("rangeInput");
+      const generateBtn = document.querySelector(".generate-btn");
+
+      if (rangeInput) rangeInput.blur();
+
+      const rangeVal = rangeInput ? rangeInput.value.trim() : "";
+
+      if (!rangeVal) {
+        showRgbMessage("PLEASE ENTER RANGE!");
+        return;
+      }
+
+      if (generateBtn) {
+        generateBtn.classList.add("is-generating");
+        generateBtn.disabled = true;
+      }
+
+      playSound("generate");
+
+      try {
+        const res = await callApi(
+          "/getnum/number",
+          "POST",
+          { range: rangeVal }
+        );
+
+        if (
+          res &&
+          res.meta &&
+          (res.meta.code === 200 || res.meta.code === 201) &&
+          res.data
+        ) {
+          const item = res.data;
+          const fullNum = String(
+            item.full_number || item.number || ""
+          ).replace(/^\+/, "");
+
+          if (!fullNum) {
+            showRgbMessage("INVALID NUMBER RECEIVED");
+            return;
+          }
+
+          activeRequests.forEach(r => {
+            r.rgbUntil = 0;
+          });
+
+          const newReq = {
+            request_id: item.request_id || item.id,
+            number: fullNum,
+            country: item.country || "Sierra Leone",
+            operator: item.operator || "Other",
+            range: rangeVal,
+            status: "pending",
+            otp_code: null,
+            full_sms: null,
+            time: getLocalTimeString(),
+            timestamp: Date.now(),
+            service: item.service || "OTP Services",
+            rgbUntil: Date.now() + 2000
+          };
+
+          activeRequests.unshift(newReq);
+
+          saveData();
+          renderHistory();
+
+          copyText("+" + fullNum, "NUMBER COPIED");
+
+          setTimeout(() => {
+            const savedReq = activeRequests.find(
+              r => r.request_id === newReq.request_id
+            );
+
+            if (savedReq) {
+              savedReq.rgbUntil = 0;
+              saveData();
+              renderHistory();
+            }
+          }, 2100);
+
+          checkOtpStatus();
+
+        } else {
+          showRgbMessage("NO NUMBER AVAILABLE");
+        }
+
+      } catch (error) {
+        showRgbMessage("NETWORK ERROR");
+      } finally {
+        setTimeout(() => {
+          if (generateBtn) {
+            generateBtn.classList.remove("is-generating");
+            generateBtn.disabled = false;
+          }
+        }, 700);
+      }
+    }
+
+    async function checkOtpStatus() {
+      let pending = activeRequests.filter(r => r.status === "pending");
+      let ids = pending.map(r => r.request_id);
+      if (ids.length === 0) return;
+
+      const res = await callApi("/check/status", "POST", { request_ids: ids });
+      if (res && res.meta && res.meta.code === 200 && res.data && res.data.results) {
+        let updated = false;
+        res.data.results.forEach(item => {
+          if (item.status === "success" && (item.full_sms || item.otp_code)) {
+            const rawSms = item.full_sms || "";
+            const currentOtp = extractOtp(rawSms, item.otp_code);
+            const targetPending = activeRequests.find(r => r.request_id === item.request_id);
+            const uniqueKey = `getnum_${item.request_id}_${currentOtp}_${rawSms}`;
+
+            if (!activeRequests.some(r => r.unique_key === uniqueKey)) {
+              const pendingIndex = activeRequests.findIndex(r => r.request_id === item.request_id && r.status === "pending");
+              const newSuccessCard = {
+                request_id: item.request_id,
+                number: (item.number || (targetPending ? targetPending.number : "")).replace(/^\+/, ''),
+                country: item.country || (targetPending ? targetPending.country : "Sierra Leone"),
+                operator: item.operator || (targetPending ? targetPending.operator : "Other"),
+                range: item.range || (targetPending ? targetPending.range : "23276XXX"),
+                status: "success",
+                otp_code: currentOtp,
+                full_sms: rawSms,
+                time: getLocalTimeString(),
+                timestamp: targetPending ? targetPending.timestamp : Date.now(),
+                success_timestamp: Date.now(),
+                service: item.service || (targetPending ? targetPending.service : "OTP Services"),
+                unique_key: uniqueKey,
+                rgbUntil: 0
+              };
+
+              if (pendingIndex !== -1) activeRequests.splice(pendingIndex, 1);
+              activeRequests.unshift(newSuccessCard);
+              globalConsoleHistory.unshift(newSuccessCard);
+              updated = true;
+
+              playSound('otp');
+              toast("OTP Receive");
+              showSystemNotification("ROGxPanel Alert 🔔", `OTP Receive: ${currentOtp || 'Code Received'}`);
+            }
+          }
+        });
+
+        if (updated) {
+          saveData();
+          renderAnalytics(globalConsoleHistory);
+          renderHistory();
+          renderConsole();
+        }
+      }
+    }
+
+    function renderAnalytics(items) {
+      const serviceCounts = {};
+      const countryCounts = {};
+
+      items.forEach(item => {
+        const sDetails = getServiceDetails(item.service, item.full_sms, item.otp_code);
+        serviceCounts[sDetails.name] = (serviceCounts[sDetails.name] || 0) + 1;
+
+        const cObj = getCountryAndFlag(item.number, item.country, item.range);
+        const cKey = cObj.flag + " " + (cObj.name || "Unknown");
+        countryCounts[cKey] = (countryCounts[cKey] || 0) + 1;
+      });
+
+      const sortedServices = Object.entries(serviceCounts).sort((a, b) => b[1] - a[1]);
+      const sortedCountries = Object.entries(countryCounts).sort((a, b) => b[1] - a[1]);
+
+      const maxServiceVal = sortedServices.length > 0 ? sortedServices[0][1] : 1;
+      const maxCountryVal = sortedCountries.length > 0 ? sortedCountries[0][1] : 1;
+
+      const serviceContainer = document.getElementById("serviceAnalytics");
+      if (serviceContainer) {
+        if (sortedServices.length === 0) {
+          serviceContainer.innerHTML = `<div style="color:#666; font-size:11px; text-align:center; padding:4px;">No Traffic Data Yet</div>`;
+        } else {
+          const newHTML = sortedServices.map(([name, count]) => {
+            const pct = Math.round((count / maxServiceVal) * 100);
+            const sDetails = getServiceDetails(name, name, "");
+            return `
+              <div class="traffic-row">
+                <span class="traffic-label"><span class="dashboard-service-icon">${sDetails.icon}</span> ${name}</span>
+                <div class="traffic-bar-bg"><div class="traffic-bar-fill" style="width: ${pct}%"></div></div>
+              </div>
+            `;
+          }).join('');
+          if (serviceContainer.innerHTML !== newHTML) serviceContainer.innerHTML = newHTML;
+        }
+      }
+
+      const countryContainer = document.getElementById("countryAnalytics");
+      if (countryContainer) {
+        if (sortedCountries.length === 0) {
+          countryContainer.innerHTML = `<div style="color:#666; font-size:11px; text-align:center; padding:4px;">No Traffic Data Yet</div>`;
+        } else {
+          const newHTML = sortedCountries.map(([cKey, count]) => {
+            const pct = Math.round((count / maxCountryVal) * 100);
+            return `
+              <div class="traffic-row">
+                <span class="traffic-label">${cKey}</span>
+                <div class="traffic-bar-bg"><div class="traffic-bar-fill" style="width: ${pct}%"></div></div>
+              </div>
+            `;
+          }).join('');
+          if (countryContainer.innerHTML !== newHTML) countryContainer.innerHTML = newHTML;
+        }
+      }
+    }
+
+    function renderHistory() {
+      const container = document.getElementById("history");
+      if (!container) return;
+      loadSavedData();
+      const sortedItems = [...activeRequests].sort((a, b) => (b.success_timestamp || b.timestamp) - (a.success_timestamp || a.timestamp));
+
+      if (sortedItems.length === 0) {
+        container.innerHTML = `<div style="text-align:center; color:#555; padding:30px; font-weight:bold; font-family:monospace;">No Generated Numbers</div>`;
+        return;
+      }
+
+      const totalCount = sortedItems.length;
+
+      container.innerHTML = sortedItems.map((item, index) => {
+        const countryObj = getCountryAndFlag(item.number, item.country, item.range);
+        const numDisplay = "+" + item.number;
+        const otp = extractOtp(item.full_sms, item.otp_code);
+        const isSuccess = !!item.otp_code;
+        const sDetails = isSuccess ? getServiceDetails(item.service, item.full_sms, item.otp_code) : null;
+        
+        const now = Date.now();
+        const isRgbActive = item.rgbUntil && item.rgbUntil > now;
+
+        let counterListHTML = '';
+        if (!isSuccess) {
+          let currentIdx = totalCount - index;
+          counterListHTML = `<div class="number-counter-box"><div class="counter-item">${currentIdx}</div></div>`;
+        }
+
+        return `
+          <div class="card-item" id="card_${item.request_id || item.number}">
+            ${getTimeTag(item.success_timestamp || item.timestamp)}
+            <div class="card-top">
+              <div class="country-info" onclick="copyText('${countryObj.flag}(${countryObj.shortCode}) ${countryObj.name}', 'COUNTRY COPIED')">
+                <span class="flag-icon">${countryObj.flag}</span>
+                <span class="country-short-code">(${countryObj.shortCode})</span>
+                <span class="country-name">${countryObj.name}</span>
+              </div>
+            </div>
+            <div class="number-row">
+              <div class="number-val ${isRgbActive ? 'rgb-lighting' : ''}">
+                <span class="number-text-part" onclick="copyText('${numDisplay}', 'NUMBER COPIED')">${numDisplay}</span>
+                <span class="delete-inside-box" onclick="deleteCard('${item.request_id}')" title="Delete Number"><i class="fa-solid fa-trash-can"></i></span>
+              </div>
+              ${isSuccess ? `<div class="center-service-logo">${sDetails.icon}</div>` : counterListHTML}
+            </div>
+            <div class="card-bottom">
+              ${isSuccess ? `
+                <div class="pill-box success-pill" onclick="copyText('${otp}', 'OTP COPIED')">${otp}</div>
+                <div class="status-pill-box success-box">SUCCESS</div>
+              ` : `
+                <div class="pill-box wait-pill">WAIT</div>
+                <div class="status-pill-box pending-box">PENDING</div>
+              `}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function deleteCard(requestId) {
+      playSound('copy');
+      activeRequests = activeRequests.filter(r => String(r.request_id) !== String(requestId));
+      saveData();
+      renderHistory();
+    }
+
+    function renderConsole() {
+      const container = document.getElementById("consoleList");
+      if (!container) return;
+      loadSavedData();
+      const query = document.getElementById("consoleSearch")?.value.trim().toLowerCase() || "";
+
+      let filtered = [...globalConsoleHistory].sort((a, b) => (b.success_timestamp || b.timestamp) - (a.success_timestamp || a.timestamp));
+
+      if (query) {
+        filtered = filtered.filter(item => {
+          const details = getServiceDetails(item.service, item.full_sms, item.otp_code);
+          const countryObj = getCountryAndFlag(item.number, item.country, item.range);
+          
+          const serviceName = details.name.toLowerCase();
+          const badgeText = (details.badgeText || "").toLowerCase();
+          const rangeVal = (item.range || "").toLowerCase();
+          const numberVal = (item.number || "").toLowerCase();
+          const countryName = countryObj.name.toLowerCase();
+          const smsText = (item.full_sms || "").toLowerCase();
+
+          return serviceName.includes(query) ||
+                 badgeText.includes(query) ||
+                 rangeVal.includes(query) ||
+                 numberVal.includes(query) ||
+                 countryName.includes(query) ||
+                 smsText.includes(query);
+        });
+      }
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div style="text-align:center; color:#555; padding:30px; font-weight:bold; font-family:monospace;">No Matching Services Found</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(item => {
+        const countryObj = getCountryAndFlag(item.number, item.country, item.range);
+        const sDetails = getServiceDetails(item.service, item.full_sms, item.otp_code);
+        const detectedLang = detectOtpLanguage(item.full_sms || "");
+
+        return `
+          <div class="console-card">
+            ${getTimeTag(item.success_timestamp || item.timestamp)}
+            <div class="card-top" style="margin-bottom: 0;">
+              <div class="console-header-row">
+                <div class="console-service-icon">${sDetails.icon}</div>
+                <div>
+                  <div class="console-service-title">
+                    <span>${sDetails.name}</span>
+                    ${sDetails.badgeText ? `<span class="${sDetails.badgeClass}">${sDetails.badgeText}</span>` : ``}
+                  </div>
+                  <div class="console-country-row" onclick="copyText('${countryObj.flag}(${countryObj.shortCode}) ${countryObj.name}', 'COUNTRY COPIED')">
+                    <span>${countryObj.flag}</span>
+                    <span style="color:#0AFFB9; font-family:monospace;">(${countryObj.shortCode})</span>
+                    <span>${countryObj.name}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="console-range-lang-row">
+              <div class="console-range-btn" onclick="selectRange('${item.range}')">${item.range}</div>
+              <div class="console-lang-badge" onclick="selectRange('${item.range}')" style="cursor:pointer;" title="Click to select range">${detectedLang}</div>
+            </div>
+            <div class="console-sms-text">${maskOtpInSms(item.full_sms, item.otp_code)}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectRange(rangeVal) {
+      if (!rangeVal) return;
+      playSound('copy');
+      localStorage.setItem("ROG_range", rangeVal);
+      const inputEl = document.getElementById("rangeInput");
+      if (inputEl) inputEl.value = rangeVal;
+      openScreen('get');
+      toast("RANGE SET: " + rangeVal);
+    }
+  </script>
+</body>
+</html>
